@@ -1436,8 +1436,7 @@ p {
 .footer__wordmark img {
   width: 80%;
   margin: 0 auto;
-  opacity: 0.14;
-  filter: grayscale(1) brightness(1.4);
+  opacity: 0.6;
 }
 
 .footer__spark {
