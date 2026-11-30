@@ -6,7 +6,11 @@ const PRODUCTS = {
   peace: {
     name: "Peace",
     vibe: "Sunlit calm",
-    img: "assets/img/tumbld-peace.jpg",
+    images: [
+      "assets/img/peace-studio.webp",
+      "assets/img/tumbld-peace.jpg",
+      "assets/img/hero-peace.jpg",
+    ],
     reads: "reads \u201cpeace\u201d",
     copy:
       "Cobalt blooms for the days the group chat gets loud. A hand-drawn peace sign, a little flower power, zero drama \u2014 printed on 40oz of stainless steel.",
@@ -15,7 +19,11 @@ const PRODUCTS = {
   protected: {
     name: "Protected",
     vibe: "Nazar-proof",
-    img: "assets/img/tumbld-protected.jpg",
+    images: [
+      "assets/img/protected-studio.webp",
+      "assets/img/tumbld-protected.jpg",
+      "assets/img/evileye.jpg",
+    ],
     reads: "reads \u201cprotected\u201d",
     copy:
       "The evil eye, on duty. A cobalt nazar with Santorini blues \u2014 good energy for every meeting, metro ride and Monday morning.",
@@ -24,7 +32,11 @@ const PRODUCTS = {
   pookie: {
     name: "POO\u0915\u0940",
     vibe: "Main character",
-    img: "assets/img/tumbld-pookie.jpg",
+    images: [
+      "assets/img/pookie-studio.webp",
+      "assets/img/tumbld-pookie.jpg",
+      "assets/img/hero-pookie.jpg",
+    ],
     reads: "reads \u201cPOO\u0915\u0940\u201d",
     copy:
       "Bows, cherries and gingham, in the pinkest pink we could print. Main character energy, on your desk by 9am.",
@@ -246,9 +258,112 @@ $$("[data-cart-open]").forEach((button) =>
 
 /* ---------------------------------------------- product modal */
 const modal = $("[data-modal]");
-const modalImage = $("[data-modal-img]");
 const modalWish = $("[data-wish-modal]");
+const galleryEl = $("[data-gallery]");
+const galleryTrack = $("[data-gallery-track]");
+const galleryDots = $("[data-gallery-dots]");
+const galleryCount = $("[data-gallery-count]");
+let galleryImages = [];
+let galleryIndex = 0;
 let modalOpener = null;
+
+function updateGallery() {
+  if (!galleryTrack) return;
+  galleryTrack.style.transform = `translateX(${-galleryIndex * 100}%)`;
+  if (galleryDots) {
+    $$(".gallery__dot", galleryDots).forEach((dot, i) =>
+      dot.classList.toggle("is-on", i === galleryIndex),
+    );
+  }
+  if (galleryCount) galleryCount.textContent = `${galleryIndex + 1} / ${galleryImages.length}`;
+}
+
+function galleryGo(delta) {
+  if (galleryImages.length < 2) return;
+  galleryIndex = (galleryIndex + delta + galleryImages.length) % galleryImages.length;
+  updateGallery();
+}
+
+function renderGallery(images, name) {
+  if (!galleryTrack) return;
+  galleryImages = images;
+  galleryIndex = 0;
+  galleryTrack.innerHTML = images
+    .map(
+      (src, i) =>
+        `<figure class="gallery__slide"><img src="${src}" alt="${name} tumbler photo ${i + 1}" draggable="false"${i ? ' loading="lazy"' : ""} /></figure>`,
+    )
+    .join("");
+
+  if (galleryDots) {
+    galleryDots.innerHTML =
+      images.length > 1
+        ? images
+            .map(
+              (_, i) =>
+                `<button class="gallery__dot${i === 0 ? " is-on" : ""}" type="button" data-gallery-dot="${i}" aria-label="Show photo ${i + 1}"></button>`,
+            )
+            .join("")
+        : "";
+    galleryDots.hidden = images.length < 2;
+  }
+
+  $$(".gallery__nav").forEach((button) => {
+    button.hidden = images.length < 2;
+  });
+  if (galleryCount) galleryCount.hidden = images.length < 2;
+  updateGallery();
+}
+
+if (galleryDots) {
+  galleryDots.addEventListener("click", (event) => {
+    const dot = event.target.closest("[data-gallery-dot]");
+    if (!dot) return;
+    galleryIndex = Number(dot.dataset.galleryDot);
+    updateGallery();
+  });
+}
+
+$$("[data-gallery-prev]").forEach((button) =>
+  button.addEventListener("click", () => galleryGo(-1)),
+);
+$$("[data-gallery-next]").forEach((button) =>
+  button.addEventListener("click", () => galleryGo(1)),
+);
+
+/* pointer / touch swipe */
+let dragStartX = null;
+let dragDelta = 0;
+
+if (galleryEl && galleryTrack) {
+  galleryEl.addEventListener("pointerdown", (event) => {
+    if (event.button !== 0 || galleryImages.length < 2) return;
+    dragStartX = event.clientX;
+    dragDelta = 0;
+    galleryEl.classList.add("is-dragging");
+    galleryTrack.classList.add("is-dragging");
+    galleryEl.setPointerCapture(event.pointerId);
+  });
+
+  galleryEl.addEventListener("pointermove", (event) => {
+    if (dragStartX === null) return;
+    dragDelta = event.clientX - dragStartX;
+    galleryTrack.style.transform = `translateX(calc(${-galleryIndex * 100}% + ${dragDelta}px))`;
+  });
+
+  const endDrag = () => {
+    if (dragStartX === null) return;
+    galleryEl.classList.remove("is-dragging");
+    galleryTrack.classList.remove("is-dragging");
+    dragStartX = null;
+    if (Math.abs(dragDelta) > 36) galleryGo(dragDelta < 0 ? 1 : -1);
+    else updateGallery();
+    dragDelta = 0;
+  };
+
+  galleryEl.addEventListener("pointerup", endDrag);
+  galleryEl.addEventListener("pointercancel", endDrag);
+}
 
 function openProduct(id) {
   const product = PRODUCTS[id];
@@ -260,8 +375,7 @@ function openProduct(id) {
   $("[data-modal-vibe]").textContent = `Vibe \u00b7 ${product.vibe}`;
   $("[data-modal-copy]").textContent = product.copy;
   $("[data-modal-reads]").textContent = product.reads;
-  modalImage.src = product.img;
-  modalImage.alt = `The ${product.name} Tumbl'd tumbler`;
+  renderGallery(product.images, product.name);
 
   $("[data-modal-chips]").innerHTML = product.chips
     .map((chip) => `<li>${chip}</li>`)
@@ -335,6 +449,17 @@ if (signup) {
 scrim.addEventListener("click", closeAll);
 
 document.addEventListener("keydown", (event) => {
+  if (modal && modal.classList.contains("is-open")) {
+    if (event.key === "ArrowRight") {
+      galleryGo(1);
+      return;
+    }
+    if (event.key === "ArrowLeft") {
+      galleryGo(-1);
+      return;
+    }
+  }
+
   if (event.key === "Escape") {
     const open = document.querySelector(".is-open");
     if (open) {
@@ -357,7 +482,7 @@ if (modal) {
 
 /* ---------------------------------------------- reveal on scroll */
 const revealTargets = $$(
-  ".section-head, .card, .mood, .story__art, .story__copy, .review, .insta__head, .insta__grid, .help__faq, .help__card, .signup__inner",
+  ".section-head, .card, .mood, .story__art, .story__copy, .insta__head, .insta__grid, .help__faq, .help__card, .signup__inner",
 );
 
 if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
