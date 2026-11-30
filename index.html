@@ -1,0 +1,649 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#F9F5E9" />
+    <title>Tumbl'd · Your vibe, on a tumbler</title>
+    <meta
+      name="description"
+      content="Three tumblers, three moods. 40oz stainless steel with fade-proof prints, made to go everywhere you do. Launch edition ₹1,799."
+    />
+    <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Young+Serif&family=Caveat:wght@600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <meta property="og:title" content="Tumbl'd · Your vibe, on a tumbler" />
+    <meta property="og:description" content="Pick a mood. We print it. 40oz of main-character energy." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="assets/img/tumbld-protected.jpg" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <!-- icon sprite -->
+    <svg class="sprite" aria-hidden="true" focusable="false">
+      <symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 10.6 12 3.5l8.5 7.1"/><path d="M5.5 9.4V20a.6.6 0 0 0 .6.6h3.6v-5.4h4.6v5.4h3.6a.6.6 0 0 0 .6-.6V9.4"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+      <symbol id="i-shop" viewBox="0 0 24 24"><path d="M4.6 9.6h14.8l-.9 9.9a1 1 0 0 1-1 .9H6.5a1 1 0 0 1-1-.9l-.9-9.9Z"/><path d="M3.2 9.6 4.8 4.7a1 1 0 0 1 1-.7h12.4a1 1 0 0 1 1 .7l1.6 4.9"/><path d="M9.4 20.4v-5.5h5.2v5.5"/></symbol>
+      <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 21a9 9 0 1 1 9-9c0 2.2-1.8 3.2-3.4 3.2h-1.9a2.1 2.1 0 0 0-1.6 3.4c.5.7 0 2.4-2.1 2.4Z"/><circle cx="8" cy="11" r="1"/><circle cx="10" cy="6.9" r="1"/><circle cx="15.2" cy="7.6" r="1"/><circle cx="17.4" cy="12" r="1"/></symbol>
+      <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.2" r="3.7"/><path d="M4.8 20.3a7.4 7.4 0 0 1 14.4 0"/></symbol>
+      <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 12.4a.8.8 0 0 1-.8.8H6.8a.8.8 0 0 1-.8-.8L5 8Z"/><path d="M9 8V6.6a3 3 0 0 1 6 0V8"/></symbol>
+      <symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4h2.2l2.4 10.6a1.3 1.3 0 0 0 1.3 1h8.4a1.3 1.3 0 0 0 1.3-1L20.4 7H6.1"/><circle cx="9.6" cy="19.6" r="1.3"/><circle cx="17.4" cy="19.6" r="1.3"/></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+      <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.6-4.6-7.6-9.5A4.3 4.3 0 0 1 12 7.7a4.3 4.3 0 0 1 7.6 2.8C19.6 15.4 12 20 12 20Z"/></symbol>
+      <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3.6 2.5 5.3 5.7.7-4.2 4 1.1 5.7L12 16.5l-5.1 2.8L8 13.6l-4.2-4 5.7-.7L12 3.6Z"/></symbol>
+      <symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M20.4 11.7a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.4-4.3A8.5 8.5 0 1 1 20.4 11.7Z"/><path d="M9.1 8.2c.4-.1.8 0 1 .5l.6 1.3a1 1 0 0 1-.2 1.1l-.7.8a6 6 0 0 0 2.9 2.8l.8-.7a1 1 0 0 1 1.1-.2l1.3.6c.5.2.6.6.5 1a2 2 0 0 1-1.9 1.4c-3.1 0-6.1-3-6.1-6.1a2 2 0 0 1 1.4-1.9Z" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2.2"/><path d="m3.8 7 8.2 6 8.2-6"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15.5M14 6.2l5.7 5.8L14 17.8"/></symbol>
+      <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19.5V5M6.2 10.6 12 4.8l5.8 5.8"/></symbol>
+      <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3.5c.7 4.4 2.6 6.3 7 7-4.4.7-6.3 2.6-7 7-.7-4.4-2.6-6.3-7-7 4.4-.7 6.3-2.6 7-7Z"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.6 4.4 4.4L19 7.4"/></symbol>
+      <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9.5 6 6 6-6"/></symbol>
+    </svg>
+
+    <!-- announcement -->
+    <div class="announce" aria-live="off">
+      <div class="announce__track">
+        <p class="announce__item is-on"><span>Launch edition</span> · Every tumbler ₹1,799 <s>₹2,000</s></p>
+        <p class="announce__item"><span>Free shipping</span> · Across India, in 3–5 days</p>
+        <p class="announce__item"><span>Hand-printed</span> · Fade-proof, wash after wash</p>
+      </div>
+    </div>
+
+    <!-- header -->
+    <div class="header-wrap">
+      <header class="header">
+        <div class="header__side header__side--left">
+          <a class="iconbtn" href="#top" aria-label="Home" data-tip="Home">
+            <svg class="i"><use href="#i-home" /></svg>
+          </a>
+          <button class="iconbtn iconbtn--search" type="button" data-search-open aria-label="Search" data-tip="Search">
+            <svg class="i"><use href="#i-search" /></svg>
+          </button>
+        </div>
+
+        <a class="header__logo" href="#top" aria-label="Tumbl'd home">
+          <img src="assets/img/logo.png" alt="Tumbl'd" width="770" height="250" />
+        </a>
+
+        <nav class="header__nav" aria-label="Main">
+          <a class="iconbtn" href="#shop" aria-label="Shop all tumblers" data-tip="Shop">
+            <svg class="i"><use href="#i-shop" /></svg>
+          </a>
+          <a class="iconbtn" href="#designs" aria-label="The designs" data-tip="Designs">
+            <svg class="i"><use href="#i-palette" /></svg>
+          </a>
+          <a class="iconbtn" href="https://instagram.com/tumbld_shop" target="_blank" rel="noopener" aria-label="Tumbl'd on Instagram" data-tip="Instagram">
+            <svg class="i"><use href="#i-instagram" /></svg>
+          </a>
+          <button class="iconbtn" type="button" data-profile-open aria-label="Account" aria-expanded="false" data-tip="Account">
+            <svg class="i"><use href="#i-user" /></svg>
+          </button>
+          <button class="iconbtn iconbtn--bag" type="button" data-cart-open aria-label="Open cart, 0 items" data-tip="Cart">
+            <svg class="i"><use href="#i-cart" /></svg>
+            <span class="iconbtn__badge" data-cart-count>0</span>
+          </button>
+        </nav>
+
+        <div class="header__side header__side--mobile">
+          <button class="iconbtn" type="button" data-profile-open aria-label="Account">
+            <svg class="i"><use href="#i-user" /></svg>
+          </button>
+          <button class="iconbtn iconbtn--bag" type="button" data-cart-open aria-label="Open cart, 0 items">
+            <svg class="i"><use href="#i-cart" /></svg>
+            <span class="iconbtn__badge" data-cart-count>0</span>
+          </button>
+          <button class="iconbtn" type="button" data-menu-open aria-label="Open menu">
+            <svg class="i"><use href="#i-menu" /></svg>
+          </button>
+        </div>
+      </header>
+    </div>
+
+    <main id="main">
+      <!-- hero -->
+      <section class="hero" id="top">
+        <div class="hero__copy">
+          <p class="eyebrow"><svg class="i i--sm"><use href="#i-sparkle" /></svg> The mood edition · 2026</p>
+          <h1 class="hero__title">Sip <span class="accent accent--hero">your vibe</span></h1>
+          <p class="hero__lede">
+            Three tumblers, three moods. Made to go everywhere you do, and to say a little something
+            when they get there.
+          </p>
+          <div class="hero__ctas">
+            <a href="#shop" class="btn">Shop the edition</a>
+            <a href="#designs" class="link-arrow">Meet the designs</a>
+          </div>
+          <ul class="trust">
+            <li class="trust__stars" aria-label="Rated 4.9 out of 5">
+              <span class="stars" aria-hidden="true">
+                <svg class="i"><use href="#i-star" /></svg><svg class="i"><use href="#i-star" /></svg><svg class="i"><use href="#i-star" /></svg><svg class="i"><use href="#i-star" /></svg><svg class="i"><use href="#i-star" /></svg>
+              </span>
+              4.9 · 1,200+ sippers
+            </li>
+            <li>40 oz · stainless</li>
+            <li>Ships across India</li>
+          </ul>
+        </div>
+        <div class="hero__art">
+          <figure class="hero__shot hero__shot--a">
+            <img src="assets/img/evileye.jpg" alt="The Protected tumbler with a blue evil eye" width="900" height="1098" />
+          </figure>
+          <figure class="hero__shot hero__shot--b">
+            <img src="assets/img/hero-pookie.jpg" alt="The pink POOकी tumbler with bows and cherries" width="900" height="1098" />
+          </figure>
+          <figure class="hero__shot hero__shot--c">
+            <img src="assets/img/hero-peace.jpg" alt="The Peace tumbler with cobalt blooms" width="900" height="1098" />
+          </figure>
+        </div>
+      </section>
+
+      <!-- shop -->
+      <section class="shop" id="shop">
+        <header class="section-head">
+          <p class="eyebrow">The launch edition</p>
+          <h2 class="section-title">Pick your <span class="accent">vibe</span></h2>
+          <p class="section-sub">
+            Three moods, one 40oz tumbler. Printed by hand in small batches — when they're gone, they're gone.
+          </p>
+        </header>
+
+        <div class="grid">
+          <article class="card">
+            <div class="card__media">
+              <button class="card__link" type="button" data-quick="peace" aria-label="View Peace details">
+                <img class="card__img" src="assets/img/tumbld-peace.jpg" alt="Cream Tumbl'd tumbler with a blue peace sign and yellow flowers" width="900" height="1098" loading="lazy" />
+              </button>
+              <span class="card__flag">Launch edition</span>
+              <button class="wish" type="button" data-wish="peace" aria-pressed="false" aria-label="Save Peace to your wishlist">
+                <svg class="i"><use href="#i-heart" /></svg>
+              </button>
+            </div>
+            <div class="card__body">
+              <div class="card__row">
+                <h3 class="card__title"><button type="button" data-quick="peace">Peace</button></h3>
+                <p class="card__price"><strong>₹1,799</strong><s>₹2,000</s></p>
+              </div>
+              <p class="card__meta">40 oz · stainless steel · fade-proof print</p>
+              <p class="card__tag">Good vibes, cobalt blooms, zero drama.</p>
+              <div class="card__actions">
+                <button class="btn btn--outline" type="button" data-quick="peace">View details</button>
+                <button class="btn" type="button" data-notify="Peace">Notify me</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card__media">
+              <button class="card__link" type="button" data-quick="protected" aria-label="View Protected details">
+                <img class="card__img" src="assets/img/tumbld-protected.jpg" alt="Cream Tumbl'd tumbler with a blue evil eye and the word PROTECTED" width="900" height="1098" loading="lazy" />
+              </button>
+              <span class="card__flag card__flag--dark">Bestseller</span>
+              <button class="wish" type="button" data-wish="protected" aria-pressed="false" aria-label="Save Protected to your wishlist">
+                <svg class="i"><use href="#i-heart" /></svg>
+              </button>
+            </div>
+            <div class="card__body">
+              <div class="card__row">
+                <h3 class="card__title"><button type="button" data-quick="protected">Protected</button></h3>
+                <p class="card__price"><strong>₹1,799</strong><s>₹2,000</s></p>
+              </div>
+              <p class="card__meta">40 oz · stainless steel · fade-proof print</p>
+              <p class="card__tag">Evil eye on duty. Nazar-proof hydration.</p>
+              <div class="card__actions">
+                <button class="btn btn--outline" type="button" data-quick="protected">View details</button>
+                <button class="btn" type="button" data-notify="Protected">Notify me</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card__media">
+              <button class="card__link" type="button" data-quick="pookie" aria-label="View POOकी details">
+                <img class="card__img" src="assets/img/tumbld-pookie.jpg" alt="Pink Tumbl'd tumbler with a gingham panel reading POOकी, with bows and cherries" width="900" height="1098" loading="lazy" />
+              </button>
+              <span class="card__flag card__flag--pink">Almost gone</span>
+              <button class="wish" type="button" data-wish="pookie" aria-pressed="false" aria-label="Save POOकी to your wishlist">
+                <svg class="i"><use href="#i-heart" /></svg>
+              </button>
+            </div>
+            <div class="card__body">
+              <div class="card__row">
+                <h3 class="card__title"><button type="button" data-quick="pookie">POOकी</button></h3>
+                <p class="card__price"><strong>₹1,799</strong><s>₹2,000</s></p>
+              </div>
+              <p class="card__meta">40 oz · stainless steel · fade-proof print</p>
+              <p class="card__tag">Bows, cherries, gingham. Main character energy.</p>
+              <div class="card__actions">
+                <button class="btn btn--outline" type="button" data-quick="pookie">View details</button>
+                <button class="btn" type="button" data-notify="POOकी">Notify me</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- designs / details -->
+      <section class="designs" id="designs">
+        <header class="section-head section-head--left">
+          <p class="eyebrow">The details</p>
+          <h2 class="section-title">It might as well <span class="accent">say something</span></h2>
+          <p class="section-sub">Every tumbler carries a line. Here's what each one says — and what's under the lid.</p>
+        </header>
+
+        <div class="moods">
+          <article class="mood">
+            <figure class="mood__media">
+              <img src="assets/img/tumbld-peace.jpg" alt="Peace tumbler, front view" width="900" height="1098" loading="lazy" />
+              <figcaption class="mood__reads">reads <strong>peace</strong></figcaption>
+            </figure>
+            <div class="mood__body">
+              <div class="mood__head">
+                <h3>Peace</h3>
+                <span class="mood__vibe">Sunlit calm</span>
+              </div>
+              <p class="mood__copy">
+                Cobalt blooms for the days the group chat gets loud. Hand-drawn peace sign, a little
+                flower power, zero drama.
+              </p>
+              <ul class="chips">
+                <li>Cobalt blue</li>
+                <li>Floral</li>
+                <li>Soft matte</li>
+              </ul>
+              <dl class="specs">
+                <div><dt>Holds</dt><dd>40 oz / 1.2 L</dd></div>
+                <div><dt>Keeps cold</dt><dd>Up to 24 hours</dd></div>
+                <div><dt>Care</dt><dd>Hand wash the print</dd></div>
+              </dl>
+            </div>
+          </article>
+
+          <article class="mood">
+            <figure class="mood__media">
+              <img src="assets/img/tumbld-protected.jpg" alt="Protected tumbler, front view" width="900" height="1098" loading="lazy" />
+              <figcaption class="mood__reads">reads <strong>protected</strong></figcaption>
+            </figure>
+            <div class="mood__body">
+              <div class="mood__head">
+                <h3>Protected</h3>
+                <span class="mood__vibe">Nazar-proof</span>
+              </div>
+              <p class="mood__copy">
+                The evil eye, on duty. A cobalt nazar with Santorini blues — for good energy in every
+                meeting and every metro ride.
+              </p>
+              <ul class="chips">
+                <li>Cobalt</li>
+                <li>Evil eye</li>
+                <li>Santorini</li>
+              </ul>
+              <dl class="specs">
+                <div><dt>Holds</dt><dd>40 oz / 1.2 L</dd></div>
+                <div><dt>Keeps cold</dt><dd>Up to 24 hours</dd></div>
+                <div><dt>Care</dt><dd>Hand wash the print</dd></div>
+              </dl>
+            </div>
+          </article>
+
+          <article class="mood">
+            <figure class="mood__media">
+              <img src="assets/img/tumbld-pookie.jpg" alt="POOकी tumbler, front view" width="900" height="1098" loading="lazy" />
+              <figcaption class="mood__reads">reads <strong>POOकी</strong></figcaption>
+            </figure>
+            <div class="mood__body">
+              <div class="mood__head">
+                <h3>POOकी</h3>
+                <span class="mood__vibe">Main character</span>
+              </div>
+              <p class="mood__copy">
+                Bows, cherries and gingham, in the pinkest pink we could print. Main character energy,
+                on your desk by 9am.
+              </p>
+              <ul class="chips">
+                <li>Blush pink</li>
+                <li>Gingham</li>
+                <li>Bows</li>
+              </ul>
+              <dl class="specs">
+                <div><dt>Holds</dt><dd>40 oz / 1.2 L</dd></div>
+                <div><dt>Keeps cold</dt><dd>Up to 24 hours</dd></div>
+                <div><dt>Care</dt><dd>Hand wash the print</dd></div>
+              </dl>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- story -->
+      <section class="story" id="story">
+        <div class="story__art">
+          <figure class="story__shot story__shot--main">
+            <img src="assets/img/hero-peace.jpg" alt="A Tumbl'd tumbler styled with flowers" width="900" height="1098" loading="lazy" />
+          </figure>
+          <figure class="story__shot story__shot--small">
+            <img src="assets/img/evileye.jpg" alt="A Tumbl'd tumbler on a blue tabletop" width="900" height="1098" loading="lazy" />
+          </figure>
+          <span class="story__stamp">hand-printed<br />in india</span>
+        </div>
+        <div class="story__copy">
+          <p class="eyebrow">Our story</p>
+          <h2>Your mood, <span class="accent">printed.</span></h2>
+          <p>
+            We started Tumbl'd because every tumbler looked the same. So we drew the things we
+            actually say to ourselves — a little peace, a little protection, a little
+            main-character energy — and printed them on 40oz of stainless steel.
+          </p>
+          <ul class="ticks">
+            <li><svg class="i i--sm"><use href="#i-check" /></svg> 40oz double-wall steel, no sweating</li>
+            <li><svg class="i i--sm"><use href="#i-check" /></svg> Fade-proof print, hand-finished</li>
+            <li><svg class="i i--sm"><use href="#i-check" /></svg> Small batches, made in India</li>
+          </ul>
+          <a href="#designs" class="link-arrow">See what's printed</a>
+        </div>
+      </section>
+
+      <!-- reviews -->
+      <section class="reviews" aria-label="Customer reviews">
+        <header class="reviews__head">
+          <p class="eyebrow">Sip notes</p>
+          <h2>Loved out loud</h2>
+        </header>
+        <ul class="reviews__grid">
+          <li class="review">
+            <span class="stars" aria-label="5 out of 5">
+              <svg class="i"><use href="#i-star" /></svg><svg class="i"><use href="#i-star" /></svg><svg class="i"><use href="#i-star" /></svg><svg class="i"><use href="#i-star" /></svg><svg class="i"><use href="#i-star" /></svg>
+            </span>
+            <blockquote>Took it to Goa, came home with three DMs asking where it's from.</blockquote>
+            <p class="review__by">Aditi · Mumbai</p>
+          </li>
+          <li class="review">
+            <span class="stars" aria-label="5 out of 5">
+              <svg class="i"><use href="#i-star" /></svg><svg class="i"><use href="#i-star" /></svg><svg class="i"><use href="#i-star" /></svg><svg class="i"><use href="#i-star" /></svg><svg class="i"><use href="#i-star" /></svg>
+            </span>
+            <blockquote>The print hasn't faded after two months of daily iced coffee. Genuinely impressed.</blockquote>
+            <p class="review__by">Rohan · Bengaluru</p>
+          </li>
+          <li class="review">
+            <span class="stars" aria-label="5 out of 5">
+              <svg class="i"><use href="#i-star" /></svg><svg class="i"><use href="#i-star" /></svg><svg class="i"><use href="#i-star" /></svg><svg class="i"><use href="#i-star" /></svg><svg class="i"><use href="#i-star" /></svg>
+            </span>
+            <blockquote>POOकी lives on my desk and every single client asks about it.</blockquote>
+            <p class="review__by">Sana · Delhi</p>
+          </li>
+        </ul>
+      </section>
+
+      <!-- instagram -->
+      <section class="insta" id="instagram">
+        <div class="insta__head">
+          <p class="eyebrow eyebrow--light">@tumbld_shop</p>
+          <h2 class="insta__title">Spotted in <span class="accent">the wild?</span></h2>
+          <p>Tag us and we might just repost your sip.</p>
+          <a href="https://instagram.com/tumbld_shop" class="btn btn--light" target="_blank" rel="noopener">
+            <svg class="i i--sm"><use href="#i-instagram" /></svg> Follow on Instagram
+          </a>
+        </div>
+        <ul class="insta__grid">
+          <li><a href="https://instagram.com/tumbld_shop" target="_blank" rel="noopener" aria-label="Open Tumbl'd on Instagram"><img src="assets/img/hero-peace.jpg" alt="Peace tumbler outdoors" loading="lazy" /><span class="insta__tag"><svg class="i i--sm"><use href="#i-instagram" /></svg> @tumbld_shop</span></a></li>
+          <li><a href="https://instagram.com/tumbld_shop" target="_blank" rel="noopener" aria-label="Open Tumbl'd on Instagram"><img src="assets/img/evileye.jpg" alt="Protected tumbler on a balcony" loading="lazy" /><span class="insta__tag"><svg class="i i--sm"><use href="#i-instagram" /></svg> @tumbld_shop</span></a></li>
+          <li><a href="https://instagram.com/tumbld_shop" target="_blank" rel="noopener" aria-label="Open Tumbl'd on Instagram"><img src="assets/img/hero-pookie.jpg" alt="POOकी tumbler styled in pink" loading="lazy" /><span class="insta__tag"><svg class="i i--sm"><use href="#i-instagram" /></svg> @tumbld_shop</span></a></li>
+          <li><a href="https://instagram.com/tumbld_shop" target="_blank" rel="noopener" aria-label="Open Tumbl'd on Instagram"><img src="assets/img/tumbld-protected.jpg" alt="Protected tumbler product shot" loading="lazy" /><span class="insta__tag"><svg class="i i--sm"><use href="#i-instagram" /></svg> @tumbld_shop</span></a></li>
+        </ul>
+      </section>
+
+      <!-- help -->
+      <section class="help" id="help">
+        <div class="help__faq">
+          <p class="eyebrow">Good to know</p>
+          <h2 class="help__title">Questions, <span class="accent">answered.</span></h2>
+          <div class="faq">
+            <details class="faq__item" open>
+              <summary>When do the tumblers ship?<svg class="i faq__chev"><use href="#i-chevron" /></svg></summary>
+              <p>The launch edition ships from 15 December. Orders placed before 12 December go out in the first batch — you'll get tracking by email and WhatsApp.</p>
+            </details>
+            <details class="faq__item">
+              <summary>How do I care for the print?<svg class="i faq__chev"><use href="#i-chevron" /></svg></summary>
+              <p>Hand wash with mild soap and a soft sponge. Skip the dishwasher and harsh scrubbing — the print is fade-proof, but it isn't invincible.</p>
+            </details>
+            <details class="faq__item">
+              <summary>Can I return it?<svg class="i faq__chev"><use href="#i-chevron" /></svg></summary>
+              <p>Yes — 7-day returns on unused tumblers in original packaging. DM us on WhatsApp and we'll sort a pickup.</p>
+            </details>
+            <details class="faq__item">
+              <summary>Will sold-out designs come back?<svg class="i faq__chev"><use href="#i-chevron" /></svg></summary>
+              <p>Small batches mean slow restocks. Tap "Notify me" on a design and you'll hear about the next drop before anyone else.</p>
+            </details>
+          </div>
+        </div>
+
+        <aside class="help__card">
+          <p class="eyebrow eyebrow--light">Need a hand?</p>
+          <h3>Talk to a human.</h3>
+          <p>Questions about a design, delivery or a gift? We're usually back within a couple of hours.</p>
+          <ul class="help__links">
+            <li>
+              <a href="https://wa.me/919999999999" target="_blank" rel="noopener">
+                <span class="help__ico"><svg class="i"><use href="#i-whatsapp" /></svg></span>
+                <span><strong>WhatsApp us</strong><small>Fastest reply</small></span>
+                <svg class="i i--sm help__go"><use href="#i-arrow" /></svg>
+              </a>
+            </li>
+            <li>
+              <a href="mailto:hello@tumbld.co">
+                <span class="help__ico"><svg class="i"><use href="#i-mail" /></svg></span>
+                <span><strong>hello@tumbld.co</strong><small>For orders & collabs</small></span>
+                <svg class="i i--sm help__go"><use href="#i-arrow" /></svg>
+              </a>
+            </li>
+            <li>
+              <a href="https://instagram.com/tumbld_shop" target="_blank" rel="noopener">
+                <span class="help__ico"><svg class="i"><use href="#i-instagram" /></svg></span>
+                <span><strong>@tumbld_shop</strong><small>DMs open</small></span>
+                <svg class="i i--sm help__go"><use href="#i-arrow" /></svg>
+              </a>
+            </li>
+          </ul>
+        </aside>
+      </section>
+
+      <!-- newsletter -->
+      <section class="signup" aria-label="Newsletter">
+        <div class="signup__inner">
+          <div>
+            <p class="eyebrow">First sip</p>
+            <h2>Early access, <span class="accent">no spam.</span></h2>
+            <p>New drops, restocks and the occasional pep talk. One email a month, tops.</p>
+          </div>
+          <form class="signup__form" data-signup>
+            <label class="visually-hidden" for="email">Email address</label>
+            <input id="email" name="email" type="email" placeholder="you@email.com" required />
+            <button class="btn" type="submit">Count me in</button>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <!-- footer -->
+    <footer class="footer">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <a href="#top" aria-label="Tumbl'd home">
+            <img src="assets/img/logo-light.png" alt="Tumbl'd" width="770" height="250" class="footer__logo" loading="lazy" />
+          </a>
+          <p class="footer__tagline">
+            Your mood, your mantras and your main-character energy, printed on tumblers you won't
+            want to put down.
+          </p>
+          <div class="footer__socials">
+            <a href="https://instagram.com/tumbld_shop" target="_blank" rel="noopener" aria-label="Instagram">
+              <svg class="i"><use href="#i-instagram" /></svg>
+            </a>
+            <a href="https://wa.me/919999999999" target="_blank" rel="noopener" aria-label="WhatsApp">
+              <svg class="i"><use href="#i-whatsapp" /></svg>
+            </a>
+            <a href="mailto:hello@tumbld.co" aria-label="Email">
+              <svg class="i"><use href="#i-mail" /></svg>
+            </a>
+          </div>
+          <p class="footer__made">Printed with good vibes in India.</p>
+        </div>
+
+        <nav class="footer__col" aria-label="Shop">
+          <h2>Shop</h2>
+          <a href="#shop">Shop all</a>
+          <a href="#designs" data-quick-link="peace">Peace</a>
+          <a href="#designs" data-quick-link="protected">Protected</a>
+          <a href="#designs" data-quick-link="pookie">POOकी</a>
+        </nav>
+
+        <nav class="footer__col" aria-label="Help">
+          <h2>Help</h2>
+          <a href="mailto:hello@tumbld.co">Contact us</a>
+          <a href="#help">Shipping &amp; delivery</a>
+          <a href="#help">Returns</a>
+          <a href="#help">Care guide</a>
+        </nav>
+
+        <nav class="footer__col" aria-label="Tumbl'd">
+          <h2>Tumbl'd</h2>
+          <a href="#story">Our story</a>
+          <a href="#designs">The designs</a>
+          <a href="https://instagram.com/tumbld_shop" target="_blank" rel="noopener">Instagram</a>
+          <a href="#help">FAQs</a>
+        </nav>
+      </div>
+
+      <div class="footer__bottom">
+        <div class="footer__legal">
+          <span>© 2026 Tumbl'd. All vibes reserved.</span>
+          <a href="#help">Privacy</a>
+          <a href="#help">Terms</a>
+        </div>
+        <a href="#top" class="footer__top-link">Back to top <svg class="i i--sm"><use href="#i-up" /></svg></a>
+      </div>
+
+      <div class="footer__wordmark" aria-hidden="true">
+        <img src="assets/img/logo-light.png" alt="" loading="lazy" />
+        <svg class="i footer__spark footer__spark--l"><use href="#i-sparkle" /></svg>
+        <svg class="i footer__spark footer__spark--r"><use href="#i-sparkle" /></svg>
+      </div>
+    </footer>
+
+    <!-- search overlay -->
+    <div class="overlay" data-search-panel aria-hidden="true">
+      <div class="overlay__bar">
+        <label class="visually-hidden" for="search-input">Search</label>
+        <svg class="i"><use href="#i-search" /></svg>
+        <input id="search-input" type="search" placeholder="Search designs, care, shipping…" autocomplete="off" />
+        <button class="iconbtn" type="button" data-close aria-label="Close search">
+          <svg class="i"><use href="#i-close" /></svg>
+        </button>
+      </div>
+      <div class="search__body">
+        <p class="search__label">Popular</p>
+        <ul class="search__results" data-search-results>
+          <li><a href="#designs" data-quick-link="peace">Peace <span>Sunlit calm</span></a></li>
+          <li><a href="#designs" data-quick-link="protected">Protected <span>Nazar-proof</span></a></li>
+          <li><a href="#designs" data-quick-link="pookie">POOकी <span>Main character</span></a></li>
+          <li><a href="#help">Shipping &amp; delivery <span>3–5 days across India</span></a></li>
+          <li><a href="#help">Care guide <span>Keep the print fresh</span></a></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- mobile menu -->
+    <div class="drawer drawer--menu" data-menu aria-hidden="true">
+      <div class="drawer__head">
+        <img src="assets/img/logo.png" alt="Tumbl'd" class="drawer__logo" />
+        <button class="iconbtn" type="button" data-close aria-label="Close menu">
+          <svg class="i"><use href="#i-close" /></svg>
+        </button>
+      </div>
+      <nav class="menu" aria-label="Mobile">
+        <a href="#shop"><span><svg class="i"><use href="#i-shop" /></svg> Shop</span><svg class="i i--sm"><use href="#i-arrow" /></svg></a>
+        <a href="#designs"><span><svg class="i"><use href="#i-palette" /></svg> The designs</span><svg class="i i--sm"><use href="#i-arrow" /></svg></a>
+        <a href="https://instagram.com/tumbld_shop" target="_blank" rel="noopener"><span><svg class="i"><use href="#i-instagram" /></svg> Instagram</span><svg class="i i--sm"><use href="#i-arrow" /></svg></a>
+        <a href="#story"><span><svg class="i"><use href="#i-sparkle" /></svg> Our story</span><svg class="i i--sm"><use href="#i-arrow" /></svg></a>
+        <a href="#help"><span><svg class="i"><use href="#i-mail" /></svg> Help</span><svg class="i i--sm"><use href="#i-arrow" /></svg></a>
+      </nav>
+      <div class="drawer__foot">
+        <p class="eyebrow">Come say hi</p>
+        <div class="menu__socials">
+          <a href="https://instagram.com/tumbld_shop" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://wa.me/919999999999" target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+        <p class="menu__note">Printed with good vibes in India.<br />hello@tumbld.co</p>
+      </div>
+    </div>
+
+    <!-- profile -->
+    <div class="popover" data-profile aria-hidden="true">
+      <p class="popover__title">Your account</p>
+      <a href="#help" data-account-action="Sign in"><svg class="i i--sm"><use href="#i-user" /></svg> Sign in</a>
+      <a href="#help" data-account-action="Create account"><svg class="i i--sm"><use href="#i-sparkle" /></svg> Create account</a>
+      <a href="#help" data-account-action="Track order"><svg class="i i--sm"><use href="#i-shop" /></svg> Track your order</a>
+      <a href="#help" data-account-action="Wishlist"><svg class="i i--sm"><use href="#i-heart" /></svg> Wishlist <span class="popover__count" data-wish-count>0</span></a>
+      <p class="popover__note">Accounts open with the first drop.</p>
+    </div>
+
+    <!-- cart -->
+    <div class="drawer drawer--cart" data-cart aria-hidden="true">
+      <div class="drawer__head">
+        <p class="drawer__title">Your cart <span data-cart-count>0</span></p>
+        <button class="iconbtn" type="button" data-close aria-label="Close cart">
+          <svg class="i"><use href="#i-close" /></svg>
+        </button>
+      </div>
+      <div class="cart-empty">
+        <svg class="i cart-empty__ico"><use href="#i-bag" /></svg>
+        <h3>Nothing in here yet</h3>
+        <p>The launch edition drops soon. Save a design and we'll nudge you the moment it's live.</p>
+        <button class="btn" type="button" data-close>Browse the edition</button>
+      </div>
+    </div>
+
+    <!-- product modal -->
+    <div class="modal" data-modal aria-hidden="true">
+      <div class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <button class="modal__close iconbtn" type="button" data-close aria-label="Close details">
+          <svg class="i"><use href="#i-close" /></svg>
+        </button>
+        <div class="modal__media">
+          <img data-modal-img src="assets/img/tumbld-peace.jpg" alt="" width="900" height="1098" />
+          <span class="modal__reads" data-modal-reads></span>
+        </div>
+        <div class="modal__body">
+          <p class="eyebrow" data-modal-vibe></p>
+          <h3 id="modal-title" data-modal-title>Peace</h3>
+          <p class="modal__price"><strong data-modal-price>₹1,799</strong><s>₹2,000</s></p>
+          <p class="modal__copy" data-modal-copy></p>
+          <ul class="chips" data-modal-chips></ul>
+          <dl class="specs specs--modal">
+            <div><dt>Holds</dt><dd>40 oz / 1.2 L</dd></div>
+            <div><dt>Keeps cold</dt><dd>Up to 24 hours</dd></div>
+            <div><dt>Print</dt><dd>Fade-proof, hand-finished</dd></div>
+            <div><dt>Ships</dt><dd>3–5 days across India</dd></div>
+          </dl>
+          <div class="modal__actions">
+            <button class="btn" type="button" data-notify-modal>Notify me when it drops</button>
+            <button class="btn btn--outline" type="button" data-wish-modal>
+              <svg class="i i--sm"><use href="#i-heart" /></svg> Save
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" data-toast role="status" aria-live="polite"></div>
+
+    <script src="assets/js/site.js"></script>
+  </body>
+</html>
