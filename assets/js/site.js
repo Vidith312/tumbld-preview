@@ -270,6 +270,9 @@ let modalOpener = null;
 function updateGallery() {
   if (!galleryTrack) return;
   galleryTrack.style.transform = `translateX(${-galleryIndex * 100}%)`;
+  $$(".gallery__slide", galleryTrack).forEach((slide, i) =>
+    slide.setAttribute("aria-hidden", String(i !== galleryIndex)),
+  );
   if (galleryDots) {
     $$(".gallery__dot", galleryDots).forEach((dot, i) =>
       dot.classList.toggle("is-on", i === galleryIndex),
@@ -291,7 +294,7 @@ function renderGallery(images, name) {
   galleryTrack.innerHTML = images
     .map(
       (src, i) =>
-        `<figure class="gallery__slide"><img src="${src}" alt="${name} tumbler photo ${i + 1}" draggable="false"${i ? ' loading="lazy"' : ""} /></figure>`,
+        `<figure class="gallery__slide" aria-hidden="${i === 0 ? "false" : "true"}"><img src="${src}" alt="${name} tumbler photo ${i + 1}" draggable="false"${i ? ' loading="lazy"' : ""} /></figure>`,
     )
     .join("");
 
