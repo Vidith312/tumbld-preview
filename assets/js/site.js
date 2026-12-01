@@ -74,7 +74,7 @@ function openLayer(el) {
   scrim.classList.add("is-on");
   body.classList.add("is-locked");
   const target = el.querySelector("input, button, a");
-  if (target && el.matches(".modal, .overlay")) {
+  if (target) {
     window.setTimeout(() => target.focus({ preventScroll: true }), 60);
   }
 }
@@ -253,7 +253,10 @@ document.addEventListener("click", (event) => {
 
 /* ---------------------------------------------- cart */
 $$("[data-cart-open]").forEach((button) =>
-  button.addEventListener("click", () => openLayer($("[data-cart]"))),
+  button.addEventListener("click", () => {
+    renderCart();
+    openLayer($("[data-cart]"));
+  }),
 );
 
 /* ---------------------------------------------- product modal */
@@ -385,7 +388,6 @@ function openProduct(id) {
     .join("");
 
   $("[data-wish-modal]").setAttribute("aria-pressed", String(wishlist.has(id)));
-  $("[data-notify-modal]").dataset.notify = product.name;
 
   openLayer(modal);
 }
@@ -420,20 +422,132 @@ $$("[data-close]").forEach((button) => {
   });
 });
 
-/* ---------------------------------------------- notify me */
-function notify(name) {
-  toast(`You're on the list for ${name}. We'll ping you the moment it drops.`, "i-check");
-  closeAll();
+/* ---------------------------------------------- cart */
+const cartKey = "tumbld-preview-cart";
+const PRICE = 1799;
+const cartDrawer = $("[data-cart]");
+const cartItemsEl = $("[data-cart-items]");
+const cartEmptyEl = $("[data-cart-empty]");
+const cartFootEl = $("[data-cart-foot]");
+const cartSubtotalEl = $("[data-cart-subtotal]");
+
+let cart = [];
+try {
+  const saved = JSON.parse(localStorage.getItem(cartKey) || "[]");
+  if (Array.isArray(saved)) {
+    cart = saved
+      .filter((line) => line && PRODUCTS[line.id] && Number.isInteger(line.qty) && line.qty > 0)
+      .map((line) => ({ id: line.id, qty: Math.min(10, line.qty) }));
+  }
+} catch {
+  cart = [];
 }
 
-$$("[data-notify]").forEach((button) => {
-  button.addEventListener("click", () => notify(button.dataset.notify));
+const money = (value) => `\u20b9${value.toLocaleString("en-IN")}`;
+const cartCount = () => cart.reduce((sum, line) => sum + line.qty, 0);
+const cartTotal = () => cart.reduce((sum, line) => sum + line.qty * PRICE, 0);
+
+function saveCart() {
+  try {
+    localStorage.setItem(cartKey, JSON.stringify(cart));
+  } catch {
+    /* storage unavailable */
+  }
+}
+
+function renderCart() {
+  if (cartItemsEl) {
+    cartItemsEl.innerHTML = cart
+      .map((line) => {
+        const product = PRODUCTS[line.id];
+        return `<article class="cart-item" data-cart-item="${line.id}">
+          <img class="cart-item__img" src="${product.images[0]}" alt="" width="848" height="1180" loading="lazy" />
+          <div class="cart-item__body">
+            <div class="cart-item__top">
+              <h3>${product.name}</h3>
+              <button class="cart-item__remove" type="button" data-cart-remove="${line.id}" aria-label="Remove ${product.name} from cart">&times;</button>
+            </div>
+            <p class="cart-item__meta">${product.vibe} \u00b7 ${money(PRICE)}</p>
+            <div class="cart-item__qty">
+              <button type="button" data-cart-dec="${line.id}" aria-label="Decrease ${product.name} quantity">&minus;</button>
+              <span aria-live="polite">${line.qty}</span>
+              <button type="button" data-cart-inc="${line.id}" aria-label="Increase ${product.name} quantity">+</button>
+            </div>
+          </div>
+        </article>`;
+      })
+      .join("");
+    cartItemsEl.hidden = cart.length === 0;
+  }
+
+  if (cartEmptyEl) cartEmptyEl.hidden = cart.length > 0;
+  if (cartFootEl) cartFootEl.hidden = cart.length === 0;
+  if (cartSubtotalEl) cartSubtotalEl.textContent = money(cartTotal());
+
+  const count = cartCount();
+  $$("[data-cart-count]").forEach((el) => (el.textContent = String(count)));
+  $$(".iconbtn__badge").forEach((badge) => (badge.hidden = count === 0));
+}
+
+function persistCart() {
+  saveCart();
+  renderCart();
+}
+
+function addToCart(id) {
+  if (!PRODUCTS[id]) return;
+  const line = cart.find((entry) => entry.id === id);
+  if (line) line.qty = Math.min(10, line.qty + 1);
+  else cart.push({ id, qty: 1 });
+  persistCart();
+  closeAll();
+  window.setTimeout(() => {
+    if (cartDrawer) openLayer(cartDrawer);
+  }, 80);
+}
+
+$$("[data-add]").forEach((button) => {
+  button.addEventListener("click", () => addToCart(button.dataset.add));
 });
 
-const notifyModal = $("[data-notify-modal]");
-if (notifyModal) {
-  notifyModal.addEventListener("click", () => notify(notifyModal.dataset.notify || PRODUCTS[currentProduct].name));
+const addModal = $("[data-add-modal]");
+if (addModal) addModal.addEventListener("click", () => addToCart(currentProduct));
+
+if (cartDrawer) {
+  cartDrawer.addEventListener("click", (event) => {
+    const remove = event.target.closest("[data-cart-remove]");
+    if (remove) {
+      cart = cart.filter((entry) => entry.id !== remove.dataset.cartRemove);
+      persistCart();
+      return;
+    }
+
+    const inc = event.target.closest("[data-cart-inc]");
+    if (inc) {
+      const line = cart.find((entry) => entry.id === inc.dataset.cartInc);
+      if (line && line.qty < 10) {
+        line.qty += 1;
+        persistCart();
+      }
+      return;
+    }
+
+    const dec = event.target.closest("[data-cart-dec]");
+    if (dec) {
+      const line = cart.find((entry) => entry.id === dec.dataset.cartDec);
+      if (!line) return;
+      if (line.qty > 1) line.qty -= 1;
+      else cart = cart.filter((entry) => entry.id !== dec.dataset.cartDec);
+      persistCart();
+    }
+  });
 }
+
+$$("[data-checkout]").forEach((button) => {
+  button.addEventListener("click", () =>
+    toast("This preview cart is ready \u2014 checkout goes live with your Shopify store.", "i-bag"),
+  );
+});
 
 /* ---------------------------------------------- newsletter */
 const signup = $("[data-signup]");
@@ -506,8 +620,4 @@ if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-mot
 
 /* ---------------------------------------------- init */
 syncWishlist();
-
-/* hide the cart badge while the bag is empty */
-$$(".iconbtn__badge").forEach((badge) => {
-  badge.hidden = badge.textContent.trim() === "0";
-});
+renderCart();
